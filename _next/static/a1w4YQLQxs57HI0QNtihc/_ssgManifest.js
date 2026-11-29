@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fmarkets\u002F[market]","\u002Fmarkets\u002Fequities\u002F[ticker]","\u002Fmarkets\u002Fequities\u002Findustry\u002F[industry]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
