@@ -1,0 +1,27 @@
+{
+  "entity_id": "DBALK",
+  "issuer_id": null,
+  "instrument_id": null,
+  "description": null,
+  "indicators": [
+    {
+      "id": "pharma-gross-margin",
+      "label": "حاشیه سود ناخالص دارویی",
+      "importance_pct": null,
+      "importance_scope": "تخصصی"
+    },
+    {
+      "id": "receivables-days",
+      "label": "دوره وصول مطالبات",
+      "importance_pct": null,
+      "importance_scope": "تخصصی"
+    },
+    {
+      "id": "working-capital-financing",
+      "label": "نسبت بدهی / تأمین مالی سرمایه در گردش",
+      "importance_pct": null,
+      "importance_scope": "تخصصی"
+    }
+  ],
+  "qualitative": {}
+}

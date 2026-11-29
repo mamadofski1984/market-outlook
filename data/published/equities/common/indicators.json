@@ -1,0 +1,51 @@
+[
+  {
+    "id": "revenue",
+    "source_code": "REVENUE",
+    "label": "درآمد عملیاتی",
+    "importance_pct": null,
+    "importance_scope": "عمومی"
+  },
+  {
+    "id": "gross-profit",
+    "source_code": "GROSS_PROFIT",
+    "label": "سود ناخالص",
+    "importance_pct": null,
+    "importance_scope": "عمومی"
+  },
+  {
+    "id": "operating-profit",
+    "source_code": "OPERATING_PROFIT",
+    "label": "سود عملیاتی",
+    "importance_pct": null,
+    "importance_scope": "عمومی"
+  },
+  {
+    "id": "net-profit",
+    "source_code": "NET_PROFIT",
+    "label": "سود خالص",
+    "importance_pct": null,
+    "importance_scope": "عمومی"
+  },
+  {
+    "id": "net-margin",
+    "source_code": "NET_MARGIN",
+    "label": "حاشیه سود خالص",
+    "importance_pct": null,
+    "importance_scope": "عمومی"
+  },
+  {
+    "id": "operating-cash-flow",
+    "source_code": "OPERATING_CASH_FLOW",
+    "label": "جریان نقد عملیاتی",
+    "importance_pct": null,
+    "importance_scope": "عمومی"
+  },
+  {
+    "id": "roe",
+    "source_code": "ROE",
+    "label": "بازده حقوق صاحبان سهام (ROE)",
+    "importance_pct": null,
+    "importance_scope": "عمومی"
+  }
+]

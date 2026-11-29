@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import type { JalaliDate, ObservationStatus } from "../types/market";
+import type { JalaliDate, Observation, ObservationStatus } from "../types/market";
 import { jalaliDayNumber, parseJalaliDate, subtractJalaliMonths } from "../lib/dates/jalali";
 import { percentageGrowth } from "../lib/market/calculations";
 import { formatNumber } from "./StatusCard";
 import { Icon } from "./Icon";
 
-type Point = { date: JalaliDate; value: number; status?: ObservationStatus; baselineDate?: JalaliDate };
+type Point = { date: JalaliDate; value: number; status?: ObservationStatus; baselineDate?: JalaliDate }
+  & Partial<Pick<Observation, "data_origin" | "verification">>;
 type ChartSeries = { label: string; points: readonly Point[] };
 const preciseNumber = new Intl.NumberFormat("fa-IR", { maximumSignificantDigits: 17 });
 const width = 900;
@@ -18,7 +19,7 @@ const bottom = 214;
 
 const color = (index: number) => "var(--chart-" + (index % 6 + 1) + ")";
 
-const timeframes = [[1, "۱ ماهه"], [3, "۳ ماهه"], [6, "۶ ماهه"], [12, "۱ ساله"], [36, "۳ ساله"], ["custom", "بازه دلخواه"]] as const;
+const timeframes = [[1, "۱ ماهه"], [3, "۳ ماهه"], [6, "۶ ماهه"], [12, "۱ ساله"], [36, "۳ ساله"], [60, "۵ ساله"], ["custom", "بازه دلخواه"]] as const;
 type Timeframe = (typeof timeframes)[number][0];
 type DateRange = { start: JalaliDate; end: JalaliDate };
 
@@ -28,23 +29,31 @@ function formatGrowth(value: number): string {
   return sign + magnitude + "٪";
 }
 
-export function MarketChart({ title, series: source, note, mode = "value" }: {
-  title: string; series: readonly ChartSeries[]; note?: string; mode?: "value" | "growth" | "history";
+export function MarketChart({ title, series: source, note, mode = "value", fiveYear = false }: {
+  title: string; series: readonly ChartSeries[]; note?: string; mode?: "value" | "growth" | "history"; fiveYear?: boolean;
 }) {
   const growth = mode === "growth";
   const hasTimeframes = mode !== "value";
-  const [timeframe, setTimeframe] = useState<Timeframe>(3);
+  const [timeframe, setTimeframe] = useState<Timeframe>(fiveYear ? 60 : 3);
   const [custom, setCustom] = useState<DateRange>();
   const [dateError, setDateError] = useState("");
   const availableDates = hasTimeframes ? source.flatMap(({ points }) => points
-    .filter(({ status, value }) => (!growth || status === "قطعی") && Number.isFinite(value)).map(({ date }) => date)).sort() : [];
+    .filter(({ status, value, data_origin, verification }) =>
+      (!growth || (status === "قطعی" && data_origin === "real" && verification === "verified")) && Number.isFinite(value))
+    .map(({ date }) => date)).sort() : [];
   const latest = availableDates.at(-1);
-  const preset = latest && timeframe !== "custom" ? { start: subtractJalaliMonths(latest, timeframe), end: latest } : undefined;
+  let preset: DateRange | undefined;
+  if (latest && timeframe !== "custom") {
+    const start = subtractJalaliMonths(latest, timeframe);
+    const firstAvailable = availableDates[0];
+    preset = { start: fiveYear && start < firstAvailable ? firstAvailable : start, end: latest };
+  }
   const range = timeframe === "custom" ? custom : preset;
   const series: readonly ChartSeries[] = hasTimeframes ? source.map(({ label, points }) => {
     if (!range) return { label, points: [] };
-    if (growth) return { label, points: percentageGrowth(points.flatMap(({ date, value, status }) =>
-      status === "قطعی" ? [{ date, value, status }] : []), range.start, range.end) };
+    if (growth) return { label, points: percentageGrowth(points.flatMap(({ date, value, status, data_origin, verification }) =>
+      status === "قطعی" && data_origin === "real" && verification === "verified"
+        ? [{ date, value, status, data_origin, verification }] : []), range.start, range.end) };
     const inRange = points.filter(({ date, value }) => date >= range.start && date <= range.end && Number.isFinite(value));
     return { label, points: inRange };
   }) : source;
@@ -88,7 +97,7 @@ export function MarketChart({ title, series: source, note, mode = "value" }: {
     </div>
     {hasTimeframes && latest && <div className="chart-controls">
       <div className="timeframes" role="group" aria-label={"بازه زمانی " + title}>
-        {timeframes.map(([value, label]) => <button type="button" key={value} aria-pressed={timeframe === value}
+        {timeframes.filter(([value]) => fiveYear || value !== 60).map(([value, label]) => <button type="button" key={value} aria-pressed={timeframe === value}
           onClick={() => {
             if (value === "custom" && !custom && range) setCustom(range);
             setTimeframe(value);

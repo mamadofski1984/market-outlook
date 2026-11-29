@@ -1,0 +1,21 @@
+{
+  "industries": [
+    {
+      "id": "pharma",
+      "name": "دارو",
+      "tsetmc_group_code": "43",
+      "source_name": "TSETMC",
+      "source_url": "https://www.tsetmc.com/",
+      "index_indicator": "شاخص صنعت دارو",
+      "source_entity": "مواد و محصولات دارویی"
+    }
+  ],
+  "companies": [
+    {
+      "id": "DBALK",
+      "ticker": "دبالک",
+      "name": "دبالک",
+      "industry_id": "pharma"
+    }
+  ]
+}

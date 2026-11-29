@@ -9,8 +9,9 @@ export const navigation = [
   ["/markets/scenarios", "سناریوها", "⋯"],
 ] as const;
 
-export function indicatorHref(path: string, indicator: string, entity: string, trade?: string): string {
+export function indicatorHref(path: string, indicator: string, entity: string, trade?: string, entityId?: string): string {
   const query = new URLSearchParams({ indicator, entity });
+  if (entityId) query.set("entity_id", entityId);
   if (trade) query.set("trade", trade);
   return path + "?" + query;
 }

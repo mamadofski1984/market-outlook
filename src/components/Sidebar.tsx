@@ -35,8 +35,9 @@ export function Sidebar({ catalog }: { catalog: SidebarCatalog }) {
           const panelId = instance + "-" + scope + "-" + index;
           const overrideKey = path + "|" + href;
           const expanded = overrides[overrideKey] ?? active;
-          const selected = path === href ? entries.find(({ indicator, entity }) => indicator === query.get("indicator") &&
-            (!query.has("entity") || entity === query.get("entity"))) : undefined;
+          const selectedId = query.get("entity_id");
+          const selected = path === href ? entries.find(({ indicator, entity, entity_id }) => indicator === query.get("indicator") &&
+            (selectedId ? entity_id === selectedId : !query.has("entity") || entity === query.get("entity"))) : undefined;
           return <div className="sidebar-group" key={href} data-divider={divider}>
             <button type="button" className="sidebar-toggle" aria-expanded={expanded}
               aria-controls={panelId} data-active={active || undefined}
@@ -48,8 +49,8 @@ export function Sidebar({ catalog }: { catalog: SidebarCatalog }) {
             </button>
             <ul className="sidebar-indicators" id={panelId} hidden={!expanded}>
               <li><Link href={href} onClick={close} aria-current={path === href && !query.size ? "page" : undefined}>نمای کلی بازار</Link></li>
-              {entries.map((entry) => <li key={JSON.stringify([entry.indicator, entry.entity])}>
-                <Link href={indicatorHref(href, entry.indicator, entry.entity)} onClick={close}
+              {entries.map((entry) => <li key={JSON.stringify([entry.indicator, entry.entity_id])}>
+                <Link href={indicatorHref(href, entry.indicator, entry.entity, undefined, entry.entity_id)} onClick={close}
                   aria-current={entry === selected ? "page" : undefined}>
                   <span>{entry.indicator}</span><small>{entry.entity}</small>
                 </Link>
