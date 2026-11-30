@@ -1,0 +1,8 @@
+:HL["/market-outlook/_next/static/chunks/0cx3l1kbshwy-.css","style"]
+:HC["/",""]
+5:[["children",{"s":"__PAGE__","h":160}]]
+4:[["children",{"s":{"n":"industry","t":"d","k":"SEC_6FC1297ED3AD","s":[]},"h":96,"c":"$Q5"}]]
+3:[["children",{"s":"industry","h":96,"c":"$Q4"}]]
+2:[["children",{"s":"equities","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"markets","h":64,"c":"$Q2"}]]
+0:{"b":"x4gf-Do_O61NPUrgyhn_0","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
