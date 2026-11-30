@@ -8,8 +8,10 @@ import { EducationalBox, type Lesson } from "../../../components/EducationalBox"
 import { DailyMarketBrief } from "../../../features/daily-market-brief/DailyMarketBrief";
 
 const sections: Partial<Record<MarketRoute, { lesson: Lesson; cover?: MarketCoverName }>> = {
+  "data-charts": { lesson: "data-charts" },
+  scenarios: { lesson: "scenarios" },
   macro: { cover: "macro", lesson: "macro" },
-  "gold-fx": { cover: "gold", lesson: "gold" },
+  "gold-fx": { cover: "gold", lesson: "gold-fx" },
   gold: { cover: "gold", lesson: "gold" },
   silver: { cover: "silver", lesson: "silver" },
   commodities: { cover: "commodities", lesson: "commodities" },
@@ -39,6 +41,6 @@ export default async function MarketPage({ params, searchParams }: {
     : <MarketView {...props} query={await searchParams} />;
   return <div className="stack">
     {view}
-    {section && <><EducationalBox topic={section.lesson} /><DailyMarketBrief /></>}
+    {section && <><EducationalBox topic={section.lesson} indicators={[...new Set(allRows.map(row => row.indicator))]} /><DailyMarketBrief /></>}
   </div>;
 }

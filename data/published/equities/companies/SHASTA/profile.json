@@ -1,0 +1,14 @@
+{
+  "entity_id": "SHASTA",
+  "ticker": "شستا",
+  "name": "سرمایه گذاری تامین اجتماعی",
+  "industry_id": "SEC_04B5C5E209EE",
+  "industry": "شرکتهای چند رشته ای صنعتی",
+  "fiscal_year_end_month": 3,
+  "issuer_id": "ISS_SHASTA",
+  "instrument_id": "INS_SHASTA",
+  "description": null,
+  "indicators": [],
+  "entity": "شستا",
+  "name_fa": "سرمایه گذاری تامین اجتماعی"
+}

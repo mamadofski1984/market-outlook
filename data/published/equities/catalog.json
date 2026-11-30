@@ -8,6 +8,61 @@
       "source_url": "https://www.tsetmc.com/",
       "index_indicator": "شاخص صنعت دارو",
       "source_entity": "مواد و محصولات دارویی"
+    },
+    {
+      "id": "SEC_50102A074C79",
+      "name": "مخابرات",
+      "source_entity": "مخابرات"
+    },
+    {
+      "id": "SEC_6FC1297ED3AD",
+      "name": "خودرو و ساخت قطعات",
+      "source_entity": "خودرو و ساخت قطعات"
+    },
+    {
+      "id": "SEC_04B5C5E209EE",
+      "name": "شرکتهای چند رشته ای صنعتی",
+      "source_entity": "شرکتهای چند رشته ای صنعتی"
+    },
+    {
+      "id": "SEC_25127C47C5AB",
+      "name": "استخراج کانه های فلزی",
+      "source_entity": "استخراج کانه های فلزی"
+    },
+    {
+      "id": "SEC_28E50E53F5E1",
+      "name": "فلزات اساسی",
+      "source_entity": "فلزات اساسی"
+    },
+    {
+      "id": "SEC_ED812EB29EDD",
+      "name": "محصولات غذایی و آشامیدنی به جز قند و شکر",
+      "source_entity": "محصولات غذایی و آشامیدنی به جز قند و شکر"
+    },
+    {
+      "id": "SEC_1ACB055CD73E",
+      "name": "محصولات شیمیایی",
+      "source_entity": "محصولات شیمیایی"
+    },
+    {
+      "id": "SEC_FA3427D19323",
+      "name": "بانکها و موسسات اعتباری",
+      "source_entity": "بانکها و موسسات اعتباری"
+    },
+    {
+      "id": "SEC_A8D387EFABA2",
+      "name": "فعالیتهای کمکی به نهادهای مالی واسط",
+      "source_entity": "فعالیتهای کمکی به نهادهای مالی واسط"
+    },
+    {
+      "id": "engineering",
+      "name": "خدمات فنی و مهندسی",
+      "source_entity": "خدمات فنی و مهندسی"
+    },
+    {
+      "id": "refining",
+      "name": "فراورده های نفتی، کک و سوخت هسته ای",
+      "source_entity": "فراورده های نفتی، کک و سوخت هسته ای"
     }
   ],
   "companies": [
@@ -15,6 +70,84 @@
       "id": "DBALK",
       "ticker": "دبالک",
       "name": "دبالک",
+      "industry_id": "pharma"
+    },
+    {
+      "id": "AKHABER",
+      "ticker": "اخابر",
+      "name": "مخابرات ایران",
+      "industry_id": "SEC_50102A074C79"
+    },
+    {
+      "id": "KHODRO",
+      "ticker": "خودرو",
+      "name": "ایران خودرو",
+      "industry_id": "SEC_6FC1297ED3AD"
+    },
+    {
+      "id": "DABID",
+      "ticker": "دعبید",
+      "name": "داروسازی دکتر عبیدی",
+      "industry_id": "pharma"
+    },
+    {
+      "id": "SHASTA",
+      "ticker": "شستا",
+      "name": "سرمایه گذاری تامین اجتماعی",
+      "industry_id": "SEC_04B5C5E209EE"
+    },
+    {
+      "id": "FMLI",
+      "ticker": "فملی",
+      "name": "ملی صنایع مس ایران",
+      "industry_id": "SEC_25127C47C5AB"
+    },
+    {
+      "id": "FOOLAD",
+      "ticker": "فولاد",
+      "name": "فولاد مبارکه اصفهان",
+      "industry_id": "SEC_28E50E53F5E1"
+    },
+    {
+      "id": "NAN",
+      "ticker": "نان",
+      "name": "شرکت نان رضوی",
+      "industry_id": "SEC_ED812EB29EDD"
+    },
+    {
+      "id": "NOURI",
+      "ticker": "نوری",
+      "name": "پتروشیمی نوری",
+      "industry_id": "SEC_1ACB055CD73E"
+    },
+    {
+      "id": "BMLT",
+      "ticker": "وبملت",
+      "name": "بانک ملت",
+      "industry_id": "SEC_FA3427D19323"
+    },
+    {
+      "id": "KALA",
+      "ticker": "کالا",
+      "name": "بورس کالای ایران",
+      "industry_id": "SEC_A8D387EFABA2"
+    },
+    {
+      "id": "RMAPNA",
+      "ticker": "رمپنا",
+      "name": "گروه مپنا (سهامي عام)",
+      "industry_id": "engineering"
+    },
+    {
+      "id": "SHETRAN",
+      "ticker": "شتران",
+      "name": "پالایش نفت تهران",
+      "industry_id": "refining"
+    },
+    {
+      "id": "KIMIAZI",
+      "ticker": "کیمازی",
+      "name": "کیمیاکالای رازی",
       "industry_id": "pharma"
     }
   ]

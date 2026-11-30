@@ -1,0 +1,17 @@
+{
+  "entity_id": "SHETRAN",
+  "ticker": "شتران",
+  "name": "پالایش نفت تهران",
+  "industry": "فراورده های نفتی، کک و سوخت هسته ای",
+  "market": "بازار بورس",
+  "isin": "IRO1PTEH0007",
+  "instrument_id": "51617145873056483",
+  "source": "TOPOLI-AI4",
+  "name_fa": "پالایش نفت تهران",
+  "entity": "شتران",
+  "industry_id": "refining",
+  "issuer_id": null,
+  "description": null,
+  "indicators": [],
+  "fiscal_year_end_month": null
+}

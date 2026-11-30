@@ -1,10 +1,10 @@
 export interface Industry {
   id: string;
   name: string;
-  tsetmc_group_code: string;
-  source_name: string;
-  source_url: string;
-  index_indicator: string;
+  tsetmc_group_code?: string;
+  source_name?: string;
+  source_url?: string;
+  index_indicator?: string;
   source_entity: string;
 }
 
@@ -30,6 +30,7 @@ export interface IndicatorDefinition {
 
 export interface CompanyProfile {
   entity_id: string;
+  fiscal_year_end_month?: number | null;
   issuer_id: string | null;
   instrument_id: string | null;
   description: string | null;

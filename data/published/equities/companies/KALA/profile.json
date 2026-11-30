@@ -1,0 +1,14 @@
+{
+  "entity_id": "KALA",
+  "ticker": "کالا",
+  "name": "بورس کالای ایران",
+  "industry_id": "SEC_A8D387EFABA2",
+  "industry": "فعالیتهای کمکی به نهادهای مالی واسط",
+  "fiscal_year_end_month": 12,
+  "issuer_id": "ISS_KALA",
+  "instrument_id": "INS_KALA",
+  "description": null,
+  "indicators": [],
+  "entity": "کالا",
+  "name_fa": "بورس کالای ایران"
+}

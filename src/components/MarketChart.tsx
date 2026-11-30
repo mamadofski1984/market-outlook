@@ -159,16 +159,17 @@ export function MarketChart({ title, series: source, note, mode = "value", fiveY
             const py = top + step * (bottom - top) / 4;
             return <g key={step}>
               <line className="gridline" x1={left} x2={right} y1={py} y2={py} />
-              {(span > 0 || step === 2) && <text x={left - 11} y={py + 4} textAnchor="end">{growth ? formatGrowth(tick) : formatNumber(tick)}</text>}
+              {(span > 0 || step === 2) && <text direction="ltr" x={left - 11} y={py + 4} textAnchor="end">{growth ? formatGrowth(tick) : formatNumber(tick)}</text>}
             </g>;
           })}
           {growth && <g>
             <line className="zero-reference" x1={left} x2={right} y1={y(0)} y2={y(0)} />
-            <text x={left - 11} y={y(0) + 4} textAnchor="end">{formatGrowth(0)}</text>
+            <text direction="ltr" x={left - 11} y={y(0) + 4} textAnchor="end">{formatGrowth(0)}</text>
           </g>}
           {ticks.map((date) => <text x={x(date)} y="241" textAnchor="middle" key={date}>{date}</text>)}
           {focused && <line className="crosshair" x1={x(focused)} x2={x(focused)} y1={top} y2={bottom} />}
-          {series.map(({ label, points }, index) => hidden.includes(label) ? null : <g key={label} stroke={color(index)}>
+          {series.map(({ label, points }, index) => hidden.includes(label) ? null : <g className="chart-series"
+            key={JSON.stringify([label, range?.start, range?.end])} stroke={color(index)}>
             {points.slice(1).map((point, i) => {
               const prior = points[i];
               const provisional = [point.status, prior.status].some((status) => status && status !== "قطعی");

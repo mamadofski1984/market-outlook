@@ -1,0 +1,14 @@
+{
+  "entity_id": "KHODRO",
+  "ticker": "خودرو",
+  "name": "ایران خودرو",
+  "industry_id": "SEC_6FC1297ED3AD",
+  "industry": "خودرو و ساخت قطعات",
+  "fiscal_year_end_month": 12,
+  "issuer_id": "ISS_KHODRO",
+  "instrument_id": "INS_KHODRO",
+  "description": null,
+  "indicators": [],
+  "entity": "خودرو",
+  "name_fa": "ایران خودرو"
+}

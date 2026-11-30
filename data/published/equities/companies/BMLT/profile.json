@@ -1,0 +1,14 @@
+{
+  "entity_id": "BMLT",
+  "ticker": "وبملت",
+  "name": "بانک ملت",
+  "industry_id": "SEC_FA3427D19323",
+  "industry": "بانکها و موسسات اعتباری",
+  "fiscal_year_end_month": 12,
+  "issuer_id": "ISS_BMLT",
+  "instrument_id": "INS_BMLT",
+  "description": null,
+  "indicators": [],
+  "entity": "وبملت",
+  "name_fa": "بانک ملت"
+}

@@ -1,0 +1,14 @@
+{
+  "entity_id": "AKHABER",
+  "ticker": "اخابر",
+  "name": "مخابرات ایران",
+  "industry_id": "SEC_50102A074C79",
+  "industry": "مخابرات",
+  "fiscal_year_end_month": 12,
+  "issuer_id": "ISS_AKHABER",
+  "instrument_id": "INS_AKHABER",
+  "description": null,
+  "indicators": [],
+  "entity": "اخابر",
+  "name_fa": "مخابرات ایران"
+}

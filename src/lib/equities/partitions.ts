@@ -1,12 +1,12 @@
 import type { EquitiesCatalog } from "../../types/equities";
 import type { Observation } from "../../types/market";
 
-export const safeId = (value: string) => /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(value);
+export const safeId = (value: string) => /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(value);
 
 export function industryForObservation(row: Pick<Observation, "market" | "entity_type" | "entity_id" | "indicator">, catalog: EquitiesCatalog) {
   if (row.market !== "equities" || row.entity_type !== "market") return undefined;
   return catalog.industries.find(({ tsetmc_group_code, index_indicator }) =>
-    index_indicator === row.indicator && tsetmc_group_code === row.entity_id);
+    tsetmc_group_code && index_indicator === row.indicator && tsetmc_group_code === row.entity_id);
 }
 
 export function isTsetmcSource(url: string): boolean {

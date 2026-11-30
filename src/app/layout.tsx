@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { readEquitiesCatalog } from "../lib/market/json-repository";
 import { getSidebarCatalog } from "../lib/market/service";
 import type { Metadata } from "next";
 import { Sidebar } from "../components/Sidebar";
@@ -15,11 +16,11 @@ const initializeTheme = `try {
 } catch {}`;
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const catalog = await getSidebarCatalog();
+  const [catalog, equities] = await Promise.all([getSidebarCatalog(), readEquitiesCatalog()]);
   return <html lang="fa" dir="rtl" data-theme="light" suppressHydrationWarning>
     <head><script dangerouslySetInnerHTML={{ __html: initializeTheme }} /></head>
     <body><div className="shell">
-      <Suspense><Sidebar catalog={catalog} /></Suspense>
+      <Suspense><Sidebar catalog={catalog} equities={equities} /></Suspense>
       <div className="workspace">
         <Topbar />
         <main>{children}</main>

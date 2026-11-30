@@ -1,3 +1,4 @@
+import { externalUrl } from "./source-validation";
 import { createHash } from "node:crypto";
 import { normalizeDigits, parseJalaliDate } from "../dates/jalali";
 import { entityTypes, frequencies, markets, reportingPeriods, scales, schemaVersion, statuses, units, type Observation } from "../../types/market";
@@ -91,7 +92,7 @@ export function parseObservation(row: InputRow, provenance: Provenance = pending
   }
   // Estimates can be published before the close of their reference period.
   const source_url = row.Source_URL == null || row.Source_URL === "" ? "" : label(row.Source_URL, "Source_URL");
-  if (source_url && !["http:", "https:"].includes(new URL(source_url).protocol)) {
+  if (source_url && !externalUrl(source_url)) {
     throw new Error("Source_URL باید http یا https باشد");
   }
   if (provenance.verification === "verified" && (provenance.data_origin !== "real" || !source_url)) {
@@ -100,7 +101,10 @@ export function parseObservation(row: InputRow, provenance: Provenance = pending
   if (provenance.verification === "verified" && period_months && (!statement_scope || !period_basis) && !dabalakCsv) {
     throw new Error("برای صورت مالی تأییدشده، دامنهٔ گزارش و مبنای دوره را مشخص کنید");
   }
-  if (observationValue({ value: row.Value, unit, scale }) === undefined) {
+  // Large company balances can be represented exactly as whole millions of rials.
+  const exactCompanyMillions = entity_type === "company" && unit === "ریال" &&
+    scale === "میلیون" && Number.isSafeInteger(row.Value);
+  if (!exactCompanyMillions && observationValue({ value: row.Value, unit, scale }) === undefined) {
     throw new Error("مقدار پس از اعمال مقیاس از محدودهٔ دقت امن خارج است");
   }
   const identity: unknown[] = [market, indicator, entity_type, entity_id, date];
@@ -125,7 +129,8 @@ export function tickerId(entity: string): string {
 export function parsePublishedObservation(input: unknown, legacy = false, override?: Provenance): Observation {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("رکورد داده نامعتبر است");
   const row = input as Record<string, unknown>;
-  if (row.schema_version !== undefined && row.schema_version !== schemaVersion) {
+  const companySchema121 = row.schema_version === "1.2.1" && row.market === "بورس سهام" && row.entity_type === "company";
+  if (row.schema_version !== undefined && row.schema_version !== schemaVersion && !companySchema121) {
     throw new Error("نسخهٔ قرارداد JSON پشتیبانی نمی‌شود: " + String(row.schema_version));
   }
   let unit = row.unit;
@@ -152,7 +157,7 @@ export function parsePublishedObservation(input: unknown, legacy = false, overri
   // The verified DBALK extract supplies reporting length but no statement scope or basis.
   const dabalakCsv = row.entity_id === "DBALK" && row.entity_type === "company" && code !== undefined && tier !== undefined;
   const observation = parseObservation({
-    Market: row.market, Indicator: row.indicator, Entity: row.entity, Entity_ID: row.entity_id ?? legacyEntity,
+    Market: companySchema121 ? "equities" : row.market, Indicator: row.indicator, Entity: row.entity, Entity_ID: row.entity_id ?? legacyEntity,
     Value: row.value, Unit: unit, Scale: scale,
     Entity_Type: entityType, Date: row.date, Frequency: row.frequency, Source: row.source_name, Source_URL: row.source_url,
     Publish_Date: row.publish_date, Status: isDemo ? "demo" : row.status, Notes: row.notes, Period_Months: row.period_months,

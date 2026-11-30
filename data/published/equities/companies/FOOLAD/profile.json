@@ -1,0 +1,14 @@
+{
+  "entity_id": "FOOLAD",
+  "ticker": "فولاد",
+  "name": "فولاد مبارکه اصفهان",
+  "industry_id": "SEC_28E50E53F5E1",
+  "industry": "فلزات اساسی",
+  "fiscal_year_end_month": 12,
+  "issuer_id": "ISS_FOOLAD",
+  "instrument_id": "INS_FOOLAD",
+  "description": null,
+  "indicators": [],
+  "entity": "فولاد",
+  "name_fa": "فولاد مبارکه اصفهان"
+}

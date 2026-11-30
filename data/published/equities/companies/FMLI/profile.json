@@ -1,0 +1,14 @@
+{
+  "entity_id": "FMLI",
+  "ticker": "فملی",
+  "name": "ملی صنایع مس ایران",
+  "industry_id": "SEC_25127C47C5AB",
+  "industry": "استخراج کانه های فلزی",
+  "fiscal_year_end_month": 12,
+  "issuer_id": "ISS_FMLI",
+  "instrument_id": "INS_FMLI",
+  "description": null,
+  "indicators": [],
+  "entity": "فملی",
+  "name_fa": "ملی صنایع مس ایران"
+}

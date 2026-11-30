@@ -1,0 +1,14 @@
+{
+  "entity_id": "NOURI",
+  "ticker": "نوری",
+  "name": "پتروشیمی نوری",
+  "industry_id": "SEC_1ACB055CD73E",
+  "industry": "محصولات شیمیایی",
+  "fiscal_year_end_month": 12,
+  "issuer_id": "ISS_NOURI",
+  "instrument_id": "INS_NOURI",
+  "description": null,
+  "indicators": [],
+  "entity": "نوری",
+  "name_fa": "پتروشیمی نوری"
+}

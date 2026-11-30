@@ -1,0 +1,81 @@
+.scene {
+  position:relative; isolation:isolate; overflow:hidden; display:grid; place-items:center;
+  min-height:100dvh; padding:90px clamp(16px,4vw,72px) 48px; color:#e5f9ff;
+  background:#051424 var(--background) center / cover no-repeat; perspective:1100px;
+}
+.ambience,.grid { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:-1; }
+.ambience i { position:absolute; width:2px; height:2px; border-radius:50%; background:#b3f4ff; box-shadow:0 0 8px #81e6ff; opacity:.56; }
+.grid {
+  inset:53% -50% -62%; transform-origin:center top; transform:rotateX(58deg);
+  background:repeating-linear-gradient(90deg,#91e8ff22 0 1px,transparent 1px 68px),
+    repeating-linear-gradient(0deg,#91e8ff28 0 1px,transparent 1px 48px);
+  mask-image:linear-gradient(transparent,#000 48%,transparent);
+}
+.skip { position:absolute; z-index:5; inset-block-start:22px; inset-inline-end:clamp(14px,4vw,56px); }
+.skip,.primary,.welcome button { border:1px solid #82d9ee80; border-radius:9px; padding:8px 14px; background:#102c40e8; color:#e7fbff; text-decoration:none; }
+.skip:hover,.primary:hover,.welcome button:hover { background:#215169; }
+.glass {
+  position:absolute; z-index:-1; inset-inline-start:50%; top:25%; width:min(45vw,570px); height:44%;
+  transform:translateX(-8%) rotateY(-20deg) rotateX(4deg); transform-style:preserve-3d; opacity:0;
+  border:1px solid #a6f4ff; border-radius:12px;
+  background:linear-gradient(140deg,#b9fcff46,transparent 40%),repeating-linear-gradient(0deg,transparent 0 4px,#adf0ff0b 4px 5px),#16486165;
+  box-shadow:0 0 42px #67e4ff52,inset 0 0 24px #69e4ff43;
+  transition:transform .9s cubic-bezier(.23,.7,.18,1),top .9s,opacity .65s;
+}
+.scene[data-stage="welcome"] .glass { opacity:1; }
+.scene[data-stage="projection"] .glass { top:69%; opacity:1; transform:translateX(50%) rotateX(68deg); }
+.scene[data-preview="true"] .glass { opacity:0; }
+.welcome { justify-self:end; width:min(45%,560px); padding:25px; z-index:1; }
+.welcome svg { color:#a7f2ff; }
+.welcome h1,.projection h1,.panel h1 { font-size:clamp(27px,4vw,60px); line-height:1.27; }
+.welcome p,.panel p { color:#c3e3ef; margin:12px 0 18px; }
+.projection { position:relative; width:min(100%,1500px); align-self:center; margin-block-end:9vh; text-align:center; }
+.projection[hidden] { display:none; }
+.projection h1 { margin-block-end:clamp(20px,5vh,55px); text-shadow:0 0 28px #4cdcff65; }
+.cards { position:relative; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(7px,1.1vw,18px); perspective:1000px; direction:ltr; }
+.cards button {
+  position:relative; display:block; width:100%; padding:0; overflow:hidden; direction:rtl;
+  aspect-ratio:16 / 9; min-height:74px; border-radius:8px; border:1px solid var(--accent);
+  background:#0c2433; color:#fff; box-shadow:0 0 16px color-mix(in srgb,var(--accent),transparent 70%);
+  transform:translateY(var(--lift)) rotateY(var(--turn)); transition:transform .3s,box-shadow .3s;
+}
+.cards button:is(:hover,:focus-visible) { transform:translateY(calc(var(--lift) - 9px)) rotateY(0deg); box-shadow:0 0 26px var(--accent); }
+.cards img,.backdrop { display:block; width:100%; height:100%; object-fit:cover; }
+.cards span { position:absolute; inset:auto 0 0; padding:15px 4px 5px; background:linear-gradient(transparent,#061321 62%); font-weight:700; font-size:clamp(10px,1.15vw,16px); }
+.beams { position:absolute; pointer-events:none; inset:48% 0 -125%; background:repeating-conic-gradient(from -60deg at 50% 94%,transparent 0 10deg,#73e5ff28 13deg,transparent 18deg 24deg); mask-image:radial-gradient(ellipse at 50% 90%,#000,transparent 76%); }
+.expanded { position:absolute; inset:0; z-index:2; display:grid; align-items:center; justify-items:start; padding:78px clamp(16px,6vw,98px) 24px; overflow:auto; }
+.backdrop { position:absolute; inset:0; z-index:-2; object-position:left center; }
+.expanded::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to left,#071723d9,transparent 85%); pointer-events:none; }
+.panel { width:min(100%,510px); padding:clamp(16px,3vw,34px); border:1px solid var(--accent); border-radius:14px; background:#081d2be8; box-shadow:0 0 38px color-mix(in srgb,var(--accent),transparent 75%); }
+.panel h1 { color:var(--accent); font-size:clamp(24px,3vw,40px); }
+.figures { display:grid; grid-template-columns:1fr 65px; align-items:center; gap:10px; margin:0 0 16px; color:var(--accent); background:#061522; padding:12px; border:1px solid #9bdfff30; border-radius:8px; }
+.figures svg { width:100%; max-height:76px; }
+.figures figcaption { grid-column:1/-1; font-size:11px; }
+.primary { display:inline-block; color:var(--accent); margin-inline-end:9px; }
+.back,.switcher button { padding:5px 9px; border:1px solid #9bdfff50; background:#091d2a; border-radius:6px; color:#dbf4fd; }
+.back { display:block; margin-block-start:10px; }
+.switcher { display:flex; gap:5px; flex-wrap:wrap; margin-block-start:12px; }
+.switcher button { font-size:11px; }
+.switcher button[aria-pressed="true"] { color:var(--accent); border-color:var(--accent); }
+@media(max-width:767px) {
+  .scene { padding-block:78px 50px; }
+  .projection { margin-block-end:3vh; }
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)); direction:rtl; }
+  .cards button,.cards button:is(:hover,:focus-visible) { transform:none; }
+  .cards span { font-size:12px; }
+  .welcome { justify-self:center; width:min(100%,460px); }
+  .scene[data-stage="welcome"] .glass { inset-inline-start:10%; width:80%; transform:rotateY(-8deg); }
+  .scene[data-stage="projection"] .glass { top:76%; width:72%; }
+  .expanded { align-items:end; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .grid { animation:grid-flow 2s ease-out both; }
+  .ambience i { animation:twinkle 4s ease-in-out 2 alternate; }
+  .welcome,.expanded { animation:appear .65s ease-out both; }
+  .backdrop { animation:expand .65s ease-out both; }
+  .cards button { animation:appear .65s calc(160ms + var(--index) * 65ms) ease-out both; }
+}
+@keyframes grid-flow { from { opacity:.45; transform:rotateX(58deg) scale(1.05); } to { opacity:1; transform:rotateX(58deg) scale(1); } }
+@keyframes twinkle { from { opacity:.12; } to { opacity:.88; } }
+@keyframes appear { from { opacity:0; translate:0 12px; } to { opacity:1; translate:0 0; } }
+@keyframes expand { from { transform:scale(.92); } to { transform:scale(1); } }

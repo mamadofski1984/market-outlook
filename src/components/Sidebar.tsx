@@ -3,13 +3,14 @@
 import { AppLink as Link } from "./AppLink";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useId, useRef, useState } from "react";
+import type { EquitiesCatalog } from "../types/equities";
 import type { SidebarCatalog } from "../lib/market/service";
 import { indicatorHref, navigation } from "../lib/market/navigation";
 import { Icon } from "./Icon";
 
 const icons = ["home", "macro", "charts", "gold", "flow", "equities", "housing", "scenarios"] as const;
 
-export function Sidebar({ catalog }: { catalog: SidebarCatalog }) {
+export function Sidebar({ catalog, equities }: { catalog: SidebarCatalog; equities: EquitiesCatalog }) {
   const path = usePathname();
   const query = useSearchParams();
   const instance = useId();
@@ -24,10 +25,11 @@ export function Sidebar({ catalog }: { catalog: SidebarCatalog }) {
       </Link>
       <nav className="sidebar-nav" aria-label="ناوبری اصلی">
         {navigation.map(([href, label], index) => {
-          const active = path === href || (href !== "/" && path.startsWith(href + "/"));
+          const active = path === href || path.startsWith(href + "/");
           const entries = catalog[href] ?? [];
           const divider = index === 1 || index === 7 || undefined;
-          if (!entries.length) return <Link href={href} key={href} data-divider={divider}
+          const equityRoute = href === "/markets/equities";
+          if (!entries.length && !equityRoute) return <Link href={href} key={href} data-divider={divider}
             aria-current={active ? "page" : undefined} onClick={close}>
             <Icon name={icons[index]} />{label}
           </Link>;
@@ -49,6 +51,18 @@ export function Sidebar({ catalog }: { catalog: SidebarCatalog }) {
             </button>
             <ul className="sidebar-indicators" id={panelId} hidden={!expanded}>
               <li><Link href={href} onClick={close} aria-current={path === href && !query.size ? "page" : undefined}>نمای کلی بازار</Link></li>
+              {equityRoute && equities.industries.map(industry => <li key={industry.id}>
+                <details open={path === "/markets/equities/industry/" + industry.id ||
+                  equities.companies.some(company => company.industry_id === industry.id && path === href + "/" + company.id)}>
+                  <summary>{industry.name}</summary>
+                  <ul className="sidebar-indicators">
+                    <li><Link href={href + "/industry/" + industry.id} onClick={close}>نمای صنعت</Link></li>
+                    {equities.companies.filter(company => company.industry_id === industry.id).map(company =>
+                      <li key={company.id}><Link href={href + "/" + company.id} onClick={close}
+                        aria-current={path === href + "/" + company.id ? "page" : undefined}>{company.ticker}</Link></li>)}
+                  </ul>
+                </details>
+              </li>)}
               {entries.map((entry) => <li key={JSON.stringify([entry.indicator, entry.entity_id])}>
                 <Link href={indicatorHref(href, entry.indicator, entry.entity, undefined, entry.entity_id)} onClick={close}
                   aria-current={entry === selected ? "page" : undefined}>

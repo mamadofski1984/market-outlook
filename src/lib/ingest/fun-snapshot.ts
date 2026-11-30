@@ -1,3 +1,4 @@
+import { reportMatchesCompany } from "./source-validation";
 import type { CompanyListing, CompanyProfile, IndicatorDefinition } from "../../types/equities";
 import type { Observation } from "../../types/market";
 import { parseObservation } from "./observation-schema";
@@ -20,7 +21,7 @@ interface FunStatement {
 interface FunIssuer {
   issuerId: string;
   statements: FunStatement[];
-  sources: { id: string; archiveDate: string | null; url: string | null }[];
+  sources: { title?: string; id: string; archiveDate: string | null; url: string | null }[];
 }
 
 export function funIssuerId(input: unknown): string | undefined {
@@ -43,6 +44,7 @@ export function adaptFunStatements(input: unknown, company: CompanyListing, prof
     const source = references.get(statement.sourceId);
     if (statement.isFixture !== false || !statement.periodEndJalali || !source?.archiveDate || !source.url ||
         !["standalone", "consolidated"].includes(statement.consolidationScope)) continue;
+    if (source.title && !reportMatchesCompany(source.title, [company.name, company.ticker])) continue;
     for (const fact of [...statement.facts, ...statement.ratios]) {
       const indicator = mapping.get(fact.code);
       const unit = { IRR: "ریال", PCT: "درصد", DAYS: "روز", TIMES: "مرتبه" }[fact.unit];

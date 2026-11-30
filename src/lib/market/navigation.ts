@@ -1,5 +1,5 @@
 export const navigation = [
-  ["/", "صفحه اصلی", "⌂"],
+  ["/dashboard", "داشبورد", "⌂"],
   ["/markets/macro", "کلان", "◫"],
   ["/markets/data-charts", "داده‌ها و نمودارها", "▥"],
   ["/markets/gold-fx", "طلا، ارز و کامودیتی", "◇"],

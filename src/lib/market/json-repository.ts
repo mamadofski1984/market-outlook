@@ -68,3 +68,14 @@ export const jsonRepository: ObservationRepository = {
       .sort((a, b) => compareJalaliDates(a.date, b.date));
   },
 };
+export interface CodalReport {
+  source_name: string;
+  source_url: string;
+  publish_date: string;
+  title: string;
+  tracing_no: string;
+  correction: boolean;
+}
+
+export const readCompanyReports = (id: string) => safeId(id)
+  ? read<CodalReport[]>("equities/companies/" + id + "/reports.json", []) : Promise.resolve([]);

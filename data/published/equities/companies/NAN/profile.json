@@ -1,0 +1,14 @@
+{
+  "entity_id": "NAN",
+  "ticker": "نان",
+  "name": "شرکت نان رضوی",
+  "industry_id": "SEC_ED812EB29EDD",
+  "industry": "محصولات غذایی و آشامیدنی به جز قند و شکر",
+  "fiscal_year_end_month": 12,
+  "issuer_id": "ISS_NAN",
+  "instrument_id": "INS_NAN",
+  "description": null,
+  "indicators": [],
+  "entity": "نان",
+  "name_fa": "شرکت نان رضوی"
+}

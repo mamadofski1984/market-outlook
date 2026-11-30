@@ -11,10 +11,14 @@ import { DailyMarketBrief } from "../../../features/daily-market-brief/DailyMark
 export default async function EquitiesPage({ searchParams }: { searchParams: Promise<MarketQuery> }) {
   const [catalog, allRows] = await Promise.all([readEquitiesCatalog(), getRouteRows("equities")]);
   const props = { market: "equities", title: "شاخص‌های بازار سهام", allRows, tickers: [] };
-  const industries = <section className="panel stack"><h2>انتخاب صنعت</h2>
-    <nav className="indicator-switcher" aria-label="صنایع بورس">
-      {catalog.industries.map((industry) => <Link href={"/markets/equities/industry/" + industry.id} key={industry.id}>{industry.name}</Link>)}
-    </nav>
+  const industries = <section className="panel industry-directory"><h2>صنایع و نمادها</h2><div className="industry-grid">
+    {catalog.industries.map(industry => <section key={industry.id} className="stack">
+      <h3><Link href={"/markets/equities/industry/" + industry.id}>{industry.name}</Link></h3>
+      <nav className="indicator-switcher" aria-label={"نمادهای " + industry.name}>
+        {catalog.companies.filter(company => company.industry_id === industry.id).map(company =>
+          <Link href={"/markets/equities/" + company.id} key={company.id}>{company.ticker}</Link>)}
+      </nav>
+    </section>)}</div>
   </section>;
 
   const view = process.env.NEXT_PUBLIC_PAGES_DEMO === "1"
